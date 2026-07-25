@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pengaturan dasar halaman */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #141b2e;
+  font-family: Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Background bagian Hero */
+@layer utilities {
+  .hero-gradient {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Lapisan video di belakang konten Hero */
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  /* Overlay gradasi agar teks tetap terbaca di atas video */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(244, 247, 254, 0.62) 0%,
+      rgba(244, 247, 254, 0.44) 42%,
+      rgba(244, 247, 254, 0.24) 68%,
+      rgba(244, 247, 254, 0.08) 100%
+    );
+  }
+
+  /* Warna gradasi pada tulisan */
+  .text-gradient {
+    background: linear-gradient(
+      90deg,
+      #2f6bff 0%,
+      #6e8bff 100%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Tampilan overlay pada layar HP */
+@media (max-width: 768px) {
+  .hero-overlay {
+    background: linear-gradient(
+      rgba(244, 247, 254, 0.60),
+      rgba(255, 255, 255, 0.66)
+    );
+  }
+}
+
+/* Mengurangi animasi bagi pengguna yang memilih reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
